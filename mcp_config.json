@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "hive-mcp": {
+      "serverUrl": "https://hive-mind.hive.com/mcp",
+      "tools": {
+        "getUsersWorkspaces": {
+          "eager": true
+        },
+        "getWorkspaceMembers": {
+          "eager": true
+        },
+        "getProjects": {
+          "eager": true
+        },
+        "getActions": {
+          "eager": true
+        },
+        "insertActions": {
+          "eager": true
+        },
+        "updateActionsStatus": {
+          "eager": true
+        },
+        "insertMessage": {
+          "eager": true
+        },
+        "searchNotes": {
+          "eager": true
+        },
+        "getGoals": {
+          "eager": true
+        },
+        "getDashboards": {
+          "eager": true
+        }
+      }
+    }
+  }
+}
