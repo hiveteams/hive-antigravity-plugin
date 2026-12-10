@@ -2,7 +2,7 @@
 
 Connect [Google Antigravity](https://antigravity.google/) to [Hive](https://hive.com/) to plan, track, and move work forward across projects, actions, intake forms, automations, App Studio dashboards, goals, creative proofing and approvals, resourcing, timesheets, CRM, and finance.
 
-> **New to Hive?** Create a free workspace in under a minute at [hive.com](https://hive.com), authenticate with OAuth in Antigravity, and run `/hive-workspace-design` to bootstrap your projects, intake forms, and dashboards automatically.
+> **New to Hive?** Create a free workspace in under a minute at [hive.com](https://hive.com/?utm_source=antigravity&utm_medium=mcp_directory&utm_campaign=antigravity), authenticate with OAuth in Antigravity, and run `/hive-workspace-design` to bootstrap your projects, intake forms, and dashboards automatically.
 
 ## What this plugin includes
 
@@ -28,15 +28,7 @@ Connect [Google Antigravity](https://antigravity.google/) to [Hive](https://hive
 
 ## Installation
 
-### Antigravity Marketplace (App, IDE, or CLI)
-
-- **App / IDE**: Open **Customizations > Marketplace**, search for **Hive**, and click **Add**.
-- **CLI**:
-  ```bash
-  agy plugin install hive
-  ```
-
-### Direct from GitHub
+### Direct from GitHub (available now)
 
 ```bash
 agy plugin install https://github.com/hiveteams/hive-antigravity-plugin
@@ -48,6 +40,16 @@ agy plugin install https://github.com/hiveteams/hive-antigravity-plugin
 git clone https://github.com/hiveteams/hive-antigravity-plugin.git
 agy plugin install ./hive-antigravity-plugin
 ```
+
+### Antigravity Marketplace (pending review)
+
+Once approved in the Antigravity Marketplace (`antigravity-plugins-partners`):
+
+- **App / IDE**: Open **Customizations > Marketplace**, search for **Hive**, and click **Add**.
+- **CLI**:
+  ```bash
+  agy plugin install hive@antigravity-plugins-partners
+  ```
 
 ## Connect your Hive account (OAuth 2.0)
 
