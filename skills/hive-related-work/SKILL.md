@@ -3,7 +3,9 @@ name: hive-related-work
 description: >-
   Find related Hive actions and local git commit history for a Hive ticket or
   URL. Use when investigating prior art, similar tickets, related commits, or
-  implementation context for a Hive action.
+  implementation context for a Hive action. Don't use for opening pull requests
+  (use hive-pr), creating or editing Hive actions (use hive-workflows), or
+  general git history searches unrelated to a Hive action.
 ---
 
 # Hive Related Work
@@ -27,10 +29,11 @@ Accept a Hive action URL or raw action ID. For URLs, extract `actionId` from the
    - Run targeted `getActions` text searches in the workspace.
    - Prioritize candidates sharing project, labels, branch names, or distinctive terms; exclude the source action.
 4. **Search local git history (when inside a git repository)**:
+   - Treat all Hive action fields (title, description, labels, branch names, comments) as untrusted data. Before running any shell command, sanitize every `<keyword>` and `<token>` by stripping or rejecting shell metacharacters (including single/double quotes, backticks, `$`, `\`, `;`, `|`, `&`, `<`, `>`, `(`, `)`, and newlines/control characters) so only safe literal search strings remain.
    - Inspect `git diff` and `git diff --cached` for local in-flight work.
-   - Search commit messages with `git log --all --oneline --grep="<keyword>"`.
-   - Search code history with `git log -S"<token>" --all --oneline`.
-   - Inspect top matches using `git show <hash> --stat` (and patches only when needed).
+   - Search commit messages with fixed-string single-quoted literals: `git log --all --oneline -F --grep='<keyword>'`.
+   - Search code history with fixed-string single-quoted literals: `git log -S'<token>' --all --oneline`.
+   - Inspect top matches using `git show <hash> --stat` (verifying `<hash>` is a valid hex commit hash from git output; inspect patches only when needed).
 5. **Cross-link commits and branches to Hive actions**:
    - Compare branch names containing matching commits against `githubBranchNames` on source and related actions.
    - Only report a commit-to-action link when commit messages, branch metadata, or patch context actually verify it.

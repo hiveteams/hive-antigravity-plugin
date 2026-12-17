@@ -4,7 +4,9 @@ description: >-
   Turn meetings, notes, transcripts, calendars, or conversation context into
   structured decisions, owners, next steps, email drafts, and reviewed Hive
   actions. Use for meeting follow-ups, action-item capture, recaps, or
-  converting decisions into tracked Hive work.
+  converting decisions into tracked Hive work. Don't use for daily standups (use
+  hive-standup), weekly prioritization (use weekly-plan), or read-only project
+  status reports (use project-status).
 ---
 
 # Hive Meeting Follow-Up
@@ -32,7 +34,7 @@ Convert meeting notes, transcripts, calendar context, or the current conversatio
    - Read every created or updated action back and return canonical Hive links (`https://app.hive.com/workspace/<workspaceId>?actionId=<actionId>`).
    - If any write fails, report the first failure clearly and leave unaffected records unchanged; do not blindly retry non-idempotent writes.
 6. **Follow-up drafts & scheduling (when requested)**:
-   - Prepare follow-up email drafts (`createDraftEmail`, `editDraft`) rather than sending outbound emails directly unless explicitly instructed.
-   - Check calendar availability (`getCalendarAvailabilities`) before creating or moving follow-up meetings (`createCalendarEvent`, `updateCalendarEvent`), and confirm ambiguous external attendees first.
+   - Default to creating or updating email drafts (`createDraftEmail`, `editDraft`) rather than sending outbound emails directly. Before sending any outbound email (even if the user initially asked to send it), display the concrete recipients (`to`, `cc`, `bcc`), subject, and body, and wait for explicit user confirmation.
+   - Check calendar availability (`getCalendarAvailabilities`) before calling `createCalendarEvent` or `updateCalendarEvent`. Before creating or updating any calendar event that includes external attendees (whether ambiguous or unambiguous), display the concrete title, date/time, full attendee list, and description/details, and wait for explicit user confirmation.
 
 Never archive, delete, or bulk-update unrelated Hive work through this workflow.

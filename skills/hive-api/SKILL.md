@@ -4,7 +4,9 @@ description: >-
   Build external Hive REST, GraphQL, webhook, and MCP integrations or runnable
   scripts. Use when developing custom integrations, writing API scripts,
   configuring Hive webhooks, or troubleshooting API authentication and
-  pagination.
+  pagination. Don't use for interactive live Hive workspace tasks inside
+  Antigravity (use hive-workflows) or connecting hive-mcp OAuth (use
+  hive-setup).
 ---
 
 # Hive API & Integrations

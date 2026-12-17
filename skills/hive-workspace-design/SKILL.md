@@ -3,7 +3,9 @@ name: hive-workspace-design
 description: >-
   Design Hive workspaces, project structures, intake forms, and recurring app
   workflows. Use when bootstrapping a Hive setup for a team, creating request
-  forms, or building event-based or scheduled automations.
+  forms, or building event-based or scheduled automations. Don't use for
+  day-to-day action edits or file uploads (use hive-workflows) or external API
+  webhooks and scripts (use hive-api).
 ---
 
 # Hive Workspace Design

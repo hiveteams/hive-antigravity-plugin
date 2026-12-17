@@ -4,7 +4,9 @@ description: >-
   Build and run Hive workflows for revenue operations, customer handoffs,
   services delivery, time tracking, approvals, billing worksheets, and finance
   operations. Use when connecting pipeline, delivery, resourcing, or invoicing
-  in Hive.
+  in Hive. Don't use for creative proofing rounds (use hive-approvals-proofing),
+  general task/project updates (use hive-workflows), or executive dashboard
+  rollups (use hive-reporting).
 ---
 
 # Hive Revenue, Services & Finance Operations

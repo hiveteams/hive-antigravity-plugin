@@ -4,7 +4,9 @@ description: >-
   Build a concise, evidence-backed status report for a Hive project, including
   progress, overdue work, blockers, owners, pending approvals, and next
   actions. Use when the user asks for project status, project health, blockers,
-  risks, or a stakeholder update from Hive.
+  risks, or a stakeholder update from Hive. Don't use for personal daily
+  standups (use hive-standup), personal weekly planning (use weekly-plan), or
+  workspace-wide goal and dashboard rollups (use hive-reporting).
 ---
 
 # Hive Project Status

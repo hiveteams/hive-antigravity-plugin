@@ -3,7 +3,10 @@ name: hive-reporting
 description: >-
   Summarize Hive dashboards, App Studio widgets, goals, reports, notes, and
   workspace knowledge. Use for executive summaries, project health rollups, goal
-  reviews, risk detection, trends, or prior-context lookup.
+  reviews, risk detection, trends, or prior-context lookup. Don't use for a
+  single project's detailed status check (use project-status), daily personal
+  standups (use hive-standup), or creating/updating Hive actions (use
+  hive-workflows).
 ---
 
 # Hive Reporting & Workspace Knowledge

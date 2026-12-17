@@ -3,7 +3,9 @@ name: hive-standup
 description: >-
   Generate concise daily standup summaries from a user's assigned Hive actions
   over the last 24 hours. Use when the user asks for a standup, daily update,
-  status summary, or what they worked on yesterday.
+  status summary, or what they worked on yesterday. Don't use for multi-day
+  weekly prioritization (use weekly-plan), team/project health reports (use
+  project-status), or meeting recaps (use meeting-follow-up).
 ---
 
 # Hive Standup

@@ -4,7 +4,9 @@ description: >-
   Build a realistic weekly plan from the user's assigned Hive work,
   prioritizing overdue items, deadlines, blockers, approvals, and
   dependencies. Use when the user asks what to work on, to plan the week, or to
-  prioritize current Hive actions.
+  prioritize current Hive actions. Don't use for yesterday's daily standup recap
+  (use hive-standup), project stakeholder reports (use project-status), or
+  turning meeting notes into actions (use meeting-follow-up).
 ---
 
 # Hive Weekly Plan

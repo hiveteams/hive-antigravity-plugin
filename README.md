@@ -74,7 +74,7 @@ Once approved in the Antigravity Marketplace (`antigravity-plugins-partners`):
 
 - **OAuth 2.0 by default**: Uses OAuth 2.0 (`mcp:read` and `mcp:write` scopes) with no bundled credentials or API keys.
 - **Workspace permissions enforced**: Hive only exposes records and actions permitted by the signed-in user's existing workspace role.
-- **Confirmation gates**: Destructive actions, bulk modifications, outbound email sends, approval stage changes, and Finance ledger writes (`destructiveHint: true`) require explicit user confirmation before execution.
+- **Confirmation gates**: Destructive actions, bulk modifications, outbound email sends, calendar invites with external attendees, local File Library uploads, PR creation/comments, approval stage changes, and Finance ledger writes (`destructiveHint: true`) require explicit user confirmation before execution.
 
 ## Support & policies
 

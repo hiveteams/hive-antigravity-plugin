@@ -4,7 +4,9 @@ description: >-
   Connect and troubleshoot the Hive MCP server (hive-mcp) in Google Antigravity
   using OAuth 2.0 or optional API-key headers for headless environments. Activate
   when Hive MCP tools are missing, authentication expires, or the user asks to
-  connect or configure Hive.
+  connect or configure Hive. Don't use for routine Hive work when hive-mcp is
+  already authenticated, or for writing custom REST/GraphQL scripts (use
+  hive-api).
 ---
 
 # Hive Setup & Connection
@@ -37,11 +39,34 @@ Use this skill when setting up `hive-mcp` for the first time, refreshing an expi
 
 ### Option C: API-Key Header (Headless or Local Development Only)
 
-Only use an API key when OAuth is unavailable (for example, non-interactive CI or local `hive-mind` development) and the user explicitly chooses header-based authentication:
+Prefer OAuth 2.0 (Options A or B) whenever interactive sign-in is available. Only use an API key when OAuth is unavailable (for example, headless automation or local `hive-mind` development) and the user explicitly chooses header-based authentication:
 
 - Obtain your API key from Hive under **Main Menu > My Profile > API Info**.
-- Pass it using the `api-key: <your Hive API key>` request header in `mcp_config.json` (or via environment variable substitution).
-- **Never** embed an API key in the MCP URL query string, and never commit credentials to source control.
+- Antigravity does **not** expand OS environment variables in `mcp_config.json` headers, and you must **never** write a plaintext API key directly into `mcp_config.json`.
+- Instead, declare a user-prompted credential using the server `variables` array in your local `mcp_config.json` so Antigravity prompts for and stores the value securely:
+
+```json
+{
+  "mcpServers": {
+    "hive-mcp": {
+      "url": "https://hive-mind.hive.com/mcp",
+      "headers": {
+        "api-key": "${HIVE_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "HIVE_API_KEY",
+          "title": "Hive API Key",
+          "description": "Personal API key from Hive (Main Menu > My Profile > API Info).",
+          "link": "https://app.hive.com"
+        }
+      ]
+    }
+  }
+}
+```
+
+- **Never** embed an API key in the MCP URL query string, place plaintext API keys in config files, or commit credentials to source control.
 
 ## Troubleshooting
 
