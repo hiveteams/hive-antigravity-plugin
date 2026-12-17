@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "hive-mcp": {
-      "serverUrl": "https://hive-mind.hive.com/mcp",
+      "url": "https://hive-mind.hive.com/mcp",
       "tools": {
         "getUsersWorkspaces": {
           "eager": true

@@ -32,7 +32,7 @@ Use for capacity/resourcing, time tracking, approval queues, billing worksheets,
 ## Finance Reads vs. Ledger Writes (Safety Gate)
 
 - **Read operations** (for example checking invoices, overdue payments, `getVendorPayments`, billing worksheets, and retainers) are read-only and safe to run directly. Keep sensitive finance arguments out of logs.
-- **Ledger mutations** (`destructiveHint: true` tools that post journal entries or record financial transactions — such as `createVendorPayment`, `createReceipt`, `postJournal`, `bulkPostFinanceRecords`, `bulkApproveFinanceRecords`, `bulkVoidCancelFinanceRecords`, or activating retainers/connections) **require explicit user confirmation** showing exact amounts, accounts, dates, and target records before execution.
+- **Ledger mutations** (`destructiveHint: true` tools that post journal entries or record/void financial transactions — such as `createVendorPayment`, `postVendorPaymentRun`, `createReceipt`, `postJournal`, `postCustomerInvoice`, `sendCustomerInvoice`, `postVendorBill`, `voidCustomerInvoice`, `voidVendorBill`, or activating retainers/connections) **require explicit user confirmation** showing exact amounts, accounts, dates, and target records before execution.
 - Read back modified finance records after a confirmed write to confirm the exact resulting state.
 
 ## Integration Readiness & Graceful Degradation

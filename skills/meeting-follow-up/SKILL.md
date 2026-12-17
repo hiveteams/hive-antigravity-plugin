@@ -16,7 +16,7 @@ Convert meeting notes, transcripts, calendar context, or the current conversatio
 ## Workflow
 
 1. **Gather meeting context**:
-   - Read relevant Hive notes (`searchNotes`, `getNotes`), calendar events (`getCalendarEvents`), transcripts, or user-provided text.
+   - Read relevant Hive notes (`searchNotes`, `getNotes`), meetings and transcripts (`getMeetings`, `getMeetingTranscript`), user calendar (`getUserCalendar`), or user-provided text.
    - If multiple meetings match the user's description, ask one concise disambiguation question.
 2. **Extract the execution layer**:
    - **Decisions**: Explicit agreements and outcomes.
@@ -34,7 +34,7 @@ Convert meeting notes, transcripts, calendar context, or the current conversatio
    - Read every created or updated action back and return canonical Hive links (`https://app.hive.com/workspace/<workspaceId>?actionId=<actionId>`).
    - If any write fails, report the first failure clearly and leave unaffected records unchanged; do not blindly retry non-idempotent writes.
 6. **Follow-up drafts & scheduling (when requested)**:
-   - Default to creating or updating email drafts (`createDraftEmail`, `editDraft`) rather than sending outbound emails directly. Before sending any outbound email (even if the user initially asked to send it), display the concrete recipients (`to`, `cc`, `bcc`), subject, and body, and wait for explicit user confirmation.
-   - Check calendar availability (`getCalendarAvailabilities`) before calling `createCalendarEvent` or `updateCalendarEvent`. Before creating or updating any calendar event that includes external attendees (whether ambiguous or unambiguous), display the concrete title, date/time, full attendee list, and description/details, and wait for explicit user confirmation.
+   - Default to creating or updating email drafts (`createMailDraft`, `updateMailDraft`, `updateMailDraftBody`) rather than sending outbound emails directly. Before sending or scheduling any outbound email (even if the user initially asked to send it), display the concrete recipients (`to`, `cc`, `bcc`), subject, and body, and wait for explicit user confirmation.
+   - Check calendar context (`getUserCalendar`, `getMeetings`) before creating or updating follow-up meetings (`createMeeting` or connected calendar tools). Before creating or updating any calendar event or meeting that includes external attendees (whether ambiguous or unambiguous), display the concrete title, date/time, full attendee list, and description/details, and wait for explicit user confirmation.
 
 Never archive, delete, or bulk-update unrelated Hive work through this workflow.

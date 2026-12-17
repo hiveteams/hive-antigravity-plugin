@@ -35,7 +35,7 @@ Use `hive-mcp` tools for live workspace, project, action, message, and File Libr
 
 ## Direct File Library Folder Uploads
 
-Never send binary file bytes through MCP. Upload local files or folders to Hive's File Library using the safe 3-step flow:
+Never send binary file bytes through MCP. Upload local files or folders to Hive's File Library using this safe upload flow:
 
 1. **Enumerate and confirm local files first**:
    - Resolve the full local file list before calling `prepareFileLibraryUploads`.
